@@ -1,0 +1,64 @@
+{
+  "canvas": {
+    "width": 1080,
+    "height": 1920
+  },
+  "background": "assets/bg.png",
+  "images": [
+    {
+      "id": "avatar",
+      "src": "assets/avatar.png",
+      "x": 72,
+      "y": 120,
+      "w": 240,
+      "h": 240,
+      "fit": "cover"
+    },
+    {
+      "id": "badge",
+      "src": "assets/badge.png",
+      "x": 840,
+      "y": 132,
+      "w": 168,
+      "h": 168,
+      "fit": "contain"
+    },
+    {
+      "id": "photo",
+      "src": "assets/avatar.png",
+      "x": 72,
+      "y": 420,
+      "w": 936,
+      "h": 780,
+      "fit": "cover"
+    }
+  ],
+  "texts": [
+    {
+      "id": "title",
+      "x": 72,
+      "y": 1230,
+      "w": 936,
+      "h": 140,
+      "align": "left",
+      "fontFamily": "Noto Sans CJK SC",
+      "fontSize": 54,
+      "color": "#111111",
+      "text": "冬季大促 <b><color=#E53935>限时</color></b> <size=72>8折</size> ！"
+    },
+    {
+      "id": "sub",
+      "x": 72,
+      "y": 1365,
+      "w": 936,
+      "h": 220,
+      "align": "left",
+      "fontFamily": "Noto Sans CJK SC",
+      "fontSize": 34,
+      "color": "#333333",
+      "text": "支持一段文字中混合：<b>粗体</b>、<color=#1E88E5>颜色</color>、<size=44>字号</size>。<br/>同时演示自动换行与最大行数截断。",
+      "maxLines": 4,
+      "ellipsis": true
+    }
+  ]
+}

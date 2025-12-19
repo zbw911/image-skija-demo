@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Template Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="mark">TS</div>
+          <div>
+            <h1>Template Studio</h1>
+            <p>Visual editor for template.json</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="btn accent" id="btnExport">Export JSON</button>
+          <button class="btn ghost" id="btnCopy">Copy JSON</button>
+          <label class="btn ghost file-btn">
+            Import JSON
+            <input id="fileImport" type="file" accept="application/json" />
+          </label>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="panel left">
+          <section class="block">
+            <h2>Canvas</h2>
+            <div class="field">
+              <label for="canvasWidth">Width</label>
+              <input id="canvasWidth" type="number" min="1" step="1" />
+            </div>
+            <div class="field">
+              <label for="canvasHeight">Height</label>
+              <input id="canvasHeight" type="number" min="1" step="1" />
+            </div>
+          </section>
+
+          <section class="block">
+            <h2>Background</h2>
+            <div class="field">
+              <label for="backgroundSrc">Image src</label>
+              <input id="backgroundSrc" type="text" placeholder="assets/bg.png or https://..." />
+            </div>
+          </section>
+
+          <section class="block">
+            <h2>Layers</h2>
+            <div class="layer-actions">
+              <button class="btn small" id="btnAddImage">Add image</button>
+              <button class="btn small" id="btnAddText">Add text</button>
+            </div>
+            <div class="layer-group">
+              <h3>Images</h3>
+              <ul id="imageList" class="layer-list"></ul>
+            </div>
+            <div class="layer-group">
+              <h3>Texts</h3>
+              <ul id="textList" class="layer-list"></ul>
+            </div>
+            <p class="note">Text layers render above images in the Java renderer.</p>
+          </section>
+
+          <section class="block">
+            <h2>JSON Preview</h2>
+            <pre id="jsonPreview" class="code"></pre>
+          </section>
+        </aside>
+
+        <main class="stage">
+          <div class="stage-shell">
+            <div class="stage-toolbar">
+              <div class="scale">
+                <span>Scale</span>
+                <input id="zoomRange" type="range" min="0.25" max="2" step="0.05" />
+                <span id="scaleLabel">100%</span>
+              </div>
+              <div class="toggle">
+                <label class="switch">
+                  <input id="snapToggle" type="checkbox" checked />
+                  <span></span>
+                </label>
+                <span>Snap 4px</span>
+              </div>
+              <button class="btn ghost" id="btnFit">Fit</button>
+              <button class="btn ghost" id="btnReset">Reset</button>
+            </div>
+
+            <div id="canvasOuter" class="canvas-outer">
+              <div id="canvas" class="canvas">
+                <div id="backgroundLayer" class="background-layer"></div>
+                <div id="layerContainer" class="layer-container"></div>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <aside class="panel right">
+          <section class="block inspector">
+            <h2>Inspector</h2>
+            <div id="inspectorEmpty" class="empty-state">
+              Select a layer on the canvas or in the list.
+            </div>
+
+            <div id="inspectorImage" class="inspector-panel hidden">
+              <h3>Image Layer</h3>
+              <div class="field">
+                <label for="imgId">ID</label>
+                <input id="imgId" type="text" data-field="id" />
+              </div>
+              <div class="field">
+                <label for="imgSrc">Image src</label>
+                <input id="imgSrc" type="text" data-field="src" />
+              </div>
+              <div class="field grid-2">
+                <div>
+                  <label for="imgX">X</label>
+                  <input id="imgX" type="number" step="1" data-field="x" />
+                </div>
+                <div>
+                  <label for="imgY">Y</label>
+                  <input id="imgY" type="number" step="1" data-field="y" />
+                </div>
+              </div>
+              <div class="field grid-2">
+                <div>
+                  <label for="imgW">W</label>
+                  <input id="imgW" type="number" step="1" data-field="w" />
+                </div>
+                <div>
+                  <label for="imgH">H</label>
+                  <input id="imgH" type="number" step="1" data-field="h" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="imgFit">Fit</label>
+                <select id="imgFit" data-field="fit">
+                  <option value="cover">cover</option>
+                  <option value="contain">contain</option>
+                </select>
+              </div>
+              <button class="btn danger" id="btnDeleteImage">Delete layer</button>
+            </div>
+
+            <div id="inspectorText" class="inspector-panel hidden">
+              <h3>Text Layer</h3>
+              <div class="field">
+                <label for="textId">ID</label>
+                <input id="textId" type="text" data-field="id" />
+              </div>
+              <div class="field">
+                <label for="textValue">Text (supports markup)</label>
+                <textarea id="textValue" rows="4" data-field="text"></textarea>
+              </div>
+              <div class="field">
+                <label for="textFontFamily">Font family</label>
+                <input id="textFontFamily" type="text" data-field="fontFamily" />
+              </div>
+              <div class="field grid-2">
+                <div>
+                  <label for="textFontSize">Font size</label>
+                  <input id="textFontSize" type="number" step="1" data-field="fontSize" />
+                </div>
+                <div>
+                  <label for="textColor">Color</label>
+                  <input id="textColor" type="text" data-field="color" placeholder="#111111" />
+                </div>
+              </div>
+              <div class="field grid-2">
+                <div>
+                  <label for="textAlign">Align</label>
+                  <select id="textAlign" data-field="align">
+                    <option value="left">left</option>
+                    <option value="center">center</option>
+                    <option value="right">right</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="textColorPicker">Pick</label>
+                  <input id="textColorPicker" type="color" data-field="colorPicker" />
+                </div>
+              </div>
+              <div class="field grid-2">
+                <div>
+                  <label for="textX">X</label>
+                  <input id="textX" type="number" step="1" data-field="x" />
+                </div>
+                <div>
+                  <label for="textY">Y</label>
+                  <input id="textY" type="number" step="1" data-field="y" />
+                </div>
+              </div>
+              <div class="field grid-2">
+                <div>
+                  <label for="textW">W</label>
+                  <input id="textW" type="number" step="1" data-field="w" />
+                </div>
+                <div>
+                  <label for="textH">H</label>
+                  <input id="textH" type="number" step="1" data-field="h" />
+                </div>
+              </div>
+              <div class="field grid-2">
+                <div>
+                  <label for="textMaxLines">Max lines</label>
+                  <input id="textMaxLines" type="number" step="1" data-field="maxLines" />
+                </div>
+                <div class="check">
+                  <label for="textEllipsis">Ellipsis</label>
+                  <input id="textEllipsis" type="checkbox" data-field="ellipsis" />
+                </div>
+              </div>
+              <button class="btn danger" id="btnDeleteText">Delete layer</button>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
